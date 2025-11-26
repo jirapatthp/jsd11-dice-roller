@@ -4,9 +4,7 @@ const historyList = document.getElementById("historyList");
 const noHistoryMessage = document.getElementById("noHistoryMessage");
 
 const dotPositions = {
- 1: [
-    { cx: 50, cy: 50 },
-  ],
+  1: [{ cx: 50, cy: 50 }],
 
   2: [
     { cx: 25, cy: 25 },
@@ -50,7 +48,8 @@ function createDiceSVG(value) {
 
   const circle = dots
     .map(
-      (d) => `<circle cx="${d.cx}" cy="${d.cy}" r="10" fill="#f2d7f7ff"></circle>`
+      (d) =>
+        `<circle cx="${d.cx}" cy="${d.cy}" r="10" fill="#f2d7f7ff"></circle>`
     )
     .join("");
   //  d = dot ไม่มีs
@@ -66,8 +65,7 @@ function createDiceSVG(value) {
 function addRollToHistory(result) {
   if (noHistoryMessage) noHistoryMessage.remove();
   const item = document.createElement("div");
-  item.className =
-    "flex items-center justify-between ...";
+  item.className = "flex items-center justify-between ...";
   const now = new Date();
   const time = now.toLocaleTimeString([], {
     hour: "2-digit",
@@ -102,4 +100,3 @@ function rollDice() {
 rollButton.addEventListener("click", rollDice);
 
 diceDisplay.innerHTML = createDiceSVG(1);
-
